@@ -21,7 +21,7 @@ class KokeKeyboardService : InputMethodService() {
     override fun onCreateInputView(): View {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(4, 5, 4, 5)
+            setPadding(dp(6), dp(6), dp(6), dp(6))
             setBackgroundColor(Color.rgb(24, 27, 35))
         }
         val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
@@ -48,17 +48,17 @@ class KokeKeyboardService : InputMethodService() {
     private fun makeButton(label: String, weight: Float, action: () -> Unit): Button =
         Button(this).apply {
             text = label
-            textSize = if (label.length > 3) 12f else 19f
+            textSize = if (label.length > 3) 15f else 23f
             isAllCaps = false
             setTextColor(Color.WHITE)
             setTypeface(typeface, Typeface.BOLD)
             setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(53, 60, 76)))
             setPadding(0, 0, 0, 0)
-            layoutParams = LinearLayout.LayoutParams(0, if (label == "KOKEYBOARD · IA" || label == "⚙") 42 else 60, weight).apply { setMargins(2, 3, 2, 3) }
+            layoutParams = LinearLayout.LayoutParams(0, dp(if (label == "KOKEYBOARD · IA" || label == "⚙") 48 else 68), weight).apply { setMargins(dp(3), dp(4), dp(3), dp(4)) }
             setOnClickListener { action() }
         }
 
-    private fun handleKey(key: String) {
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()\n\n    private fun handleKey(key: String) {
         val ic: InputConnection = currentInputConnection ?: return
         when (key) {
             "⌫" -> ic.deleteSurroundingText(1, 0)
